@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Atteq!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fffaf5;
+  --rose: #f2dce0;
+  --pink: #d99aa8;
+  --deep: #875866;
+  --gold: #bd9865;
+  --text: #51404a;
+  --muted: #897780;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 10%, #f7e8e7, transparent 35%),
+    radial-gradient(circle at 90% 85%, #f4e6d9, transparent 35%),
+    var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✿";
+  position: fixed;
+  top: 20px;
+  left: 18px;
+  font-size: 55px;
+  color: #e7c4ca;
+  opacity: .35;
+  pointer-events: none;
+}
+
+body::after {
+  content: "✿";
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  font-size: 65px;
+  color: #d8b994;
+  opacity: .3;
+  pointer-events: none;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 20px 110px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+  animation: appear .65s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+
+.small {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 70px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: clamp(29px, 6vw, 43px);
+  margin-bottom: 22px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.pink {
+  color: var(--pink);
+}
+
+p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.hero {
+  background: rgba(255,255,255,.65);
+  border: 1px solid #eed9d7;
+  border-radius: 28px;
+  padding: 40px 25px;
+  box-shadow: 0 15px 45px rgba(134,83,98,.08);
+}
+
+.ornament {
+  color: var(--pink);
+  font-size: 26px;
+  margin: 12px;
+  letter-spacing: 8px;
+}
+
+.card {
+  background: rgba(255,255,255,.78);
+  border: 1px solid #eedde0;
+  border-radius: 19px;
+  padding: 24px;
+  margin: 15px 0;
+  text-align: left;
+  box-shadow: 0 7px 22px rgba(134,83,98,.045);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+.quote {
+  background: #f8e9e9;
+  border-left: 3px solid var(--pink);
+  border-radius: 0 15px 15px 0;
+  padding: 20px;
+  margin: 25px 0;
+  color: var(--deep);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+button {
+  border: 1px solid var(--pink);
+  background: var(--deep);
+  color: white;
+  padding: 13px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: .3s;
+  margin: 8px;
+  box-shadow: 0 5px 15px rgba(135,88,102,.15);
+}
+
+button:hover {
+  background: var(--pink);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(255,250,245,.92);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  border-top: 1px solid #f0dfe0;
+}
+
+.navigation button {
+  min-width: 100px;
+}
+
+.progress {
+  width: 100%;
+  max-width: 300px;
+  height: 4px;
+  background: #eedde0;
+  border-radius: 20px;
+  margin: 25px auto;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--pink);
+  width: 12.5%;
+  transition: .4s;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.photo {
+  background: white;
+  padding: 10px 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(80,50,60,.12);
+  transform: rotate(-1deg);
+}
+
+.photo:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.photo img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.photo p {
+  padding: 12px 3px 0;
+  font-family: 'Playfair Display', serif;
+  color: var(--deep);
+  font-size: 14px;
+}
+
+.letter {
+  background: #fff;
+  border: 1px solid #eedde0;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: left;
+  line-height: 2;
+  color: var(--text);
+  font-size: 15px;
+  box-shadow: 0 10px 30px rgba(134,83,98,.08);
+}
+
+.gift {
+  font-size: 90px;
+  margin: 25px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.hidden-message {
+  display: none;
+  margin-top: 25px;
+  animation: appear .8s ease;
+}
+
+.hidden-message.show {
+  display: block;
+}
+
+/* YOUR GIFT PICTURE */
+.gift-photo {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 5px solid white;
+  box-shadow: 0 8px 25px rgba(135,88,102,.18);
+  margin: 20px auto;
+  display: block;
+}
+
+.big-line {
+  font-family: 'Playfair Display', serif;
+  color: var(--deep);
+  font-style: italic;
+  font-size: clamp(26px, 6vw, 40px);
+  margin-top: 25px;
+  line-height: 1.5;
+}
+
+.footer {
+  color: var(--pink);
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+@media(max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    margin: 25px auto;
+  }
+
+  .photo img {
+    height: 260px;
+  }
+
+  .hero {
+    padding: 32px 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .gift-photo {
+    width: 210px;
+    height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHAPTER 1 -->
+<section class="page active">
+<div class="container">
+
+  <div class="hero">
+    <div class="small">A little something for someone special</div>
+
+    <div class="ornament">✿ ♡ ✿</div>
+
+    <h1>Happy Birthday,<br>
+    <span class="gold">Atteq Khan!</span></h1>
+
+    <p>
+      Ye sirf ek normal birthday wish nahi hai.
+      Socha is baar kuch different kiya jaye.
+      Thori si appreciation, kuch memories aur
+      woh baatein jo shayad normally nahi kahi jateen.
+    </p>
+
+    <div class="quote">
+      Because some people deserve more than just
+      a simple "Happy Birthday."
+    </div>
+
+    <button onclick="nextPage()">Let's begin ♡</button>
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 2 -->
+<section class="page">
+<div class="container">
+
+  <div class="small">Chapter 02 · The reason</div>
+
+  <h2>Why am I glad you were born?</h2>
+
+  <p>
+    Honestly, because aap un logon mein se hain
+    jo normal se din ko bhi acha bana dete hain.
+    Aapki caring nature, doosron ka khayal rakhna
+    aur aapka apna different sa way of dealing
+    with people, ye sab aapko special banata hai.
+    Aapke saath normal conversations bhi kabhi
+    kabhi itni interesting ho jati hain ke pata hi
+    nahi chalta time kaise guzar gaya.
+    I'm genuinely glad ke university mein aap
+    jaisa friend mila.
+  </p>
+
+  <div class="card">
+    <h3>A quality I genuinely appreciate</h3>
+    <p>
+      Aapki ek achhi baat ye hai ke aap sirf
+      apni baat nahi karte, doosron ki baat bhi
+      sunte hain. Aur jab kisi ko aapki zaroorat
+      ho, toh aap apne way mein uska saath dene
+      ki koshish karte hain.
+    </p>
+  </div>
+
+  <div class="quote">
+    Some people make life a little better
+    simply by being the kind of person they are.
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 3 -->
+<section class="page">
+<div class="container">
+
+  <div class="small">Chapter 03 · The appreciation</div>
+
+  <h2>The Things I Appreciate About You</h2>
+
+  <div class="card">
+    <h3>You notice little things</h3>
+    <p>
+      Aap chhoti chhoti baatein notice kar lete hain.
+      Kabhi kisi ka mood, kabhi tabiyat aur kabhi
+      koi aisi baat jo shayad doosre log ignore
+      kar dein. Ye quality genuinely achhi hai.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>You make time</h3>
+    <p>
+      Chahe university mein busy day ho ya free
+      lecture, aap time nikal hi lete hain.
+      Kabhi class ke baad wait karna, kabhi
+      saath chalna. These little efforts matter.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>You take people seriously</h3>
+    <p>
+      Aap saamne wale ki baat ko seriously lete hain.
+      Jab koi apni problem share kare toh uski baat
+      sunna aur usay feel karwana ke uski baat
+      important hai, ye aapki achhi quality hai.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>You show care in your own way</h3>
+    <p>
+      Kabhi tabiyat pooch lena, kabhi check karna
+      ke sab theek hai ya nahi, aur kabhi bas
+      saath rehna. Har care ko words mein express
+      karna zaroori nahi hota.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>You are easy to talk to</h3>
+    <p>
+      Har conversation ka koi specific topic hona
+      zaroori nahi. Kabhi random baatein bhi itni
+      achhi hoti hain ke unka koi reason nahi hota,
+      bas conversation achhi lagti hai.
+    </p>
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 4 -->
+<section class="page">
+<div class="container">
+
+  <div class="small">Chapter 04 · Your impact</div>
+
+  <h2>What Have You Added to My Life?</h2>
+
+  <p>
+    Aapne meri university life mein bohat si aisi
+    memories add ki hain jo shayad normal days mein
+    kabhi notice bhi na hotin. Kabhi kisi problem
+    par discussion, kabhi kisi baat ka solution,
+    kabhi bas saath baith kar time spend karna.
+    Aapki company mein kuch ordinary days bhi
+    achhe ban gaye. And I think that's something
+    worth appreciating.
+  </p>
+
+  <div class="card">
+    <h3>A familiar comfort</h3>
+    <p>
+      University mein kuch log aise hote hain
+      jin ke saath hone se environment familiar
+      aur comfortable feel hota hai. Aap unhi
+      logon mein se hain.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Someone to share things with</h3>
+    <p>
+      Kabhi koi random thought, koi university
+      ki baat ya koi chhoti si problem. It's nice
+      to have someone jiske saath ye sab share
+      kiya ja sake.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Little moments that matter</h3>
+    <p>
+      Kuch moments us waqt itne special nahi lagte,
+      lekin baad mein yaad aate hain toh achha lagta
+      hai ke ye moments bhi life ka part bane.
+    </p>
+  </div>
+
+  <div class="quote">
+    Sometimes the best thing someone adds to your
+    life is not something big, but a collection
+    of little moments that make life better.
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 5: PICTURES -->
+<section class="page">
+<div class="container">
+
+  <div class="small">Chapter 05 · Little memories</div>
+
+  <h2>A Few Moments Worth Keeping</h2>
+
+  <p>
+    Kuch pictures, kuch memories aur kuch aise
+    moments jo is little birthday surprise ka
+    part deserve karte hain.
+  </p>
+
+  <div class="grid">
+
+    <div class="photo">
+      <img src="photo1.jpg" alt="Memory 1">
+      <p>A memory worth keeping ✨</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo2.jpg" alt="Memory 2">
+      <p>One of those university days</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo3.jpg" alt="Memory 3">
+      <p>A moment I would remember</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo4.jpg" alt="Memory 4">
+      <p>Just another little memory ♡</p>
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 6: BIRTHDAY LETTER AND DUAS -->
+<section class="page">
+<div class="container">
+
+  <div class="small">Chapter 06 · A little note</div>
+
+  <h2>Something I Want You to Know</h2>
+
+  <div class="letter">
+
+    Atteq,
+
+    <br><br>
+
+    I just want to say ke aapki presence aur
+    aapki little efforts appreciate ki jaati hain.
+    Aapki caring nature aur aapka apna way of
+    making people comfortable, ye sab achhi qualities hain.
+
+    <br><br>
+
+    I hope aap hamesha apne jaisay rahen.
+    Life mein bohat aage jayen, apne goals achieve karein
+    aur jo bhi dreams hain woh poore hon.
+
+    <br><br>
+
+    May Allah bless you with good health,
+    endless happiness, peace of mind and success
+    in every step of your life.
+
+    <br><br>
+
+    May Allah protect you from every difficulty,
+    keep you safe from worries and fill your life
+    with countless blessings.
+
+    <br><br>
+
+    May Allah give you strength during difficult
+    times, ease in every challenge and patience
+    whenever life tests you.
+
+    <br><br>
+
+    May your hard work bring beautiful results,
+    your efforts turn into achievements and
+    your future be brighter than you imagine.
+
+    <br><br>
+
+    May Allah always keep your family healthy
+    and happy, bless your home with peace
+    and keep your loved ones safe.
+
+    <br><br>
+
+    May you always have reasons to smile,
+    people who genuinely care for you and
+    opportunities that bring out the best in you.
+
+    <br><br>
+
+    May every good wish in your heart come true,
+    and may Allah grant you even better than
+    what you pray for.
+
+    <br><br>
+
+    Thank you for being you and for all the
+    little moments that became memories.
+
+    <br><br>
+
+    Happy Birthday once again! ♡
+
+  </div>
+
+</div>
+</section>
+
+
+<!-- CHAPTER 7: GIFT -->
+<section class="page">
+<div class="container">
+
+  <div class="small">The last chapter · A little surprise</div>
+
+  <h2>And Now... Your Gift! 🎁</h2>
+
+  <p>
+    Birthday surprise abhi complete nahi hui.
+    There's one last thing waiting for you.
+  </p>
+
+  <div class="gift">🎁</div>
+
+  <button onclick="revealGift()">Open Your Gift ♡</button>
+
+  <div class="hidden-message" id="giftMessage">
+
+    <div class="ornament">✿ ♡ ✿</div>
+
+    <h2 class="gold">Surprise!</h2>
+
+    <!-- YOUR PICTURE APPEARS HERE -->
+    <img src="my-photo.jpg"
+         alt="A special picture"
+         class="gift-photo">
+
+    <p>
+      I hope this little website made you smile.
+      Ye koi bohat expensive gift nahi,
+      bas ek chhoti si effort hai aapke birthday
+      ko thora different aur memorable banane ke liye.
+    </p>
+
+    <div class="big-line">
+      Could there be a better gift than me?
+    </div>
+
+    <p style="margin-top:15px;">
+      Happy Birthday, Atteq! ♡
+    </p>
+
+  </div>
+
+</div>
+</section>
+
+
+<!-- NAVIGATION -->
+<div class="navigation">
+  <button onclick="prevPage()">← Back</button>
+  <button onclick="nextPage()" id="nextButton">Next →</button>
+</div>
+
+
+<script>
+
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index) {
+
+  pages.forEach(page => {
+    page.classList.remove('active');
+  });
+
+  pages[index].classList.add('active');
+
+  currentPage = index;
+
+  const nextButton = document.getElementById('nextButton');
+
+  if (index === pages.length - 1) {
+    nextButton.textContent = 'Review Again ↺';
+    nextButton.onclick = reviewAgain;
+  } else {
+    nextButton.textContent = 'Next →';
+    nextButton.onclick = nextPage;
+  }
+
+  const progress = document.querySelector('.progress-fill');
+  if (progress) {
+    progress.style.width =
+      ((index + 1) / pages.length * 100) + '%';
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    showPage(currentPage - 1);
+  }
+}
+
+function reviewAgain() {
+  showPage(0);
+}
+
+function revealGift() {
+  document
+    .getElementById('giftMessage')
+    .classList.add('show');
+}
+
+</script>
+
+</body>
+</html>
